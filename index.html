@@ -81,7 +81,7 @@
     .color-dot { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #111; color: #fff; border: 1px solid #333; }
     
     #compass-wrapper { position: relative; width: 320px; height: 320px; margin: 25px auto; }
-    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v018') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
+    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v019') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
     
     #hk-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
     .star-node { position: absolute; width: 40px; height: 40px; background: rgba(0,0,0,0.8); border: 1px solid var(--hk-star); border-radius: 50%; color: var(--hk-star); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; transform: translate(-50%, -50%); }
@@ -101,7 +101,7 @@
     .borrow-year-chip:active, .borrow-year-chip:hover { background: var(--gold); color: #000; transform: scale(1.05); }
     .future-year-chip:active, .future-year-chip:hover { background: var(--good); color: #000; transform: scale(1.05); }
     
-    /* BANNER CHẾ ĐỘ MƯỢN TUỔI */
+    /* BANNER CHẾ ĐỘ MƯỢN TUỔI VÀ TƯƠNG LAI */
     .borrow-banner { background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); padding: 15px; border-radius: 15px; text-align: center; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; animation: fadeInAlert 0.4s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.5);}
     .borrow-banner-title { color: var(--gold); font-size: 14px; font-weight: 900; line-height: 1.4; text-transform: uppercase;}
     .btn-back-owner { background: #222; color: #fff; border: 1px solid #555; padding: 10px 15px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; margin: 0 auto; display: inline-block; text-transform: uppercase; transition: 0.2s;}
@@ -182,7 +182,8 @@
       <p style="text-align: center; color: var(--gold); font-size: 13px; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; line-height: 1.5;">ĐỊNH THỜI TRẠCH CÁT TOÀN DIỆN</p>
       <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Năm dự kiến khảo sát:</p>
       <input type="number" id="targetYear" class="loban-input" style="font-size:22px !important; margin-bottom: 15px;" placeholder="Ví dụ: 2026">
-      <button class="btn-main" onclick="analyzeDongTho()">LUẬN CHỨNG NGÀY GIỜ ĐẠI CÁT</button>
+      
+      <button class="btn-main" onclick="manualAnalyze()">LUẬN CHỨNG NGÀY GIỜ ĐẠI CÁT</button>
       <p style="text-align: center; color: #888; font-size: 11px; margin-top: 15px; font-style: italic;">Hệ thống tự động sử dụng Bản Mệnh ở Tab La Bàn để loại bỏ ngày Xung Khắc.</p>
     </div>
     <div id="dongtho-results-anchor"></div>
@@ -207,7 +208,7 @@
 
   <footer class="watermark-footer">
     <div class="copy-main">© 2026 DEVELOPED BY MINHTT. ALL RIGHTS RESERVED.</div>
-    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v018 INTERACTIVE MASTER</div>
+    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v019 PERFECT MASTER</div>
   </footer>
 
   <nav class="nav-tabs">
@@ -219,7 +220,6 @@
   <script>
     document.getElementById('targetYear').value = new Date().getFullYear();
 
-    // HỆ THỐNG CUSTOM ALERT
     function showCustomAlert(msg) {
       document.getElementById('custom-alert-msg').innerText = msg;
       document.getElementById('custom-alert').style.display = 'flex';
@@ -356,15 +356,36 @@
     }
 
     // =======================================================
-    // TÍNH NĂNG TƯƠNG TÁC ĐA LUỒNG (INTERACTIVE MULTI-THREAD)
+    // TÍNH NĂNG TƯƠNG TÁC ĐA LUỒNG - BỔ SUNG TRỞ VỀ NĂM TƯƠNG LAI
     // =======================================================
-    let currentBorrowAge = null; // Biến lưu trạng thái mượn tuổi
+    let currentBorrowAge = null; 
+    let originalTargetYear = null; // Biến lưu trữ năm khảo sát gốc
+
+    function manualAnalyze() {
+        // Nút ấn thủ công sẽ reset mọi trạng thái mượn tuổi / tương lai
+        currentBorrowAge = null;
+        originalTargetYear = null;
+        analyzeDongTho();
+    }
 
     function selectFutureYear(y) {
+        // Nếu chưa lưu năm gốc thì lưu lại năm hiện tại trên ô input
+        if (!originalTargetYear) {
+            originalTargetYear = document.getElementById('targetYear').value;
+        }
         document.getElementById('targetYear').value = y;
         currentBorrowAge = null; // Thoát chế độ mượn tuổi nếu có
         analyzeDongTho();
         document.getElementById('dongtho-results-anchor').scrollIntoView({behavior: "smooth", block: "start"});
+    }
+
+    function exitFutureMode() {
+        if (originalTargetYear) {
+            document.getElementById('targetYear').value = originalTargetYear;
+            originalTargetYear = null;
+            analyzeDongTho();
+            document.getElementById('dongtho-results-anchor').scrollIntoView({behavior: "smooth", block: "start"});
+        }
     }
 
     function selectBorrowAge(y) {
@@ -457,10 +478,10 @@
       if (!birthYearStr) { showCustomAlert("Vui lòng thiết lập Năm sinh ở Tab La Bàn trước khi luận chứng Trạch Cát!"); return; }
       const originalBirthYear = parseInt(birthYearStr);
       
-      // Nếu đang mượn tuổi thì tính toán theo tuổi mượn, nếu không thì lấy tuổi gốc
       const activeBirthYear = currentBorrowAge ? currentBorrowAge : originalBirthYear;
 
-      const targetYear = parseInt(document.getElementById('targetYear').value) || new Date().getFullYear();
+      const targetYearStr = document.getElementById('targetYear').value;
+      const targetYear = parseInt(targetYearStr) || new Date().getFullYear();
       const age = targetYear - activeBirthYear + 1; 
       const targetCanChi = getCanChi(targetYear);
       
@@ -492,13 +513,19 @@
 
       let html = "";
 
-      // BANNER CẢNH BÁO MƯỢN TUỔI
+      // HỆ THỐNG BANNER ĐIỀU HƯỚNG THÔNG MINH
       if (currentBorrowAge) {
           html += `<div class="borrow-banner">
-                      <div class="borrow-banner-title">🔄 ĐANG XEM HỒ SƠ MƯỢN TUỔI<br><span style="color:#fff; font-size:16px;">${activeBirthYear} (${getCanChi(activeBirthYear)})</span></div>
+                      <div class="borrow-banner-title">🔄 ĐANG XEM HỒ SƠ MƯỢN TUỔI<br><span style="color:#fff; font-size:16px;">Sinh năm ${activeBirthYear} (${getCanChi(activeBirthYear)})</span></div>
                       <div class="btn-back-owner" onclick="exitBorrowMode()">⬅ Trở về tuổi gia chủ (${originalBirthYear})</div>
                    </div>`;
           html += `<div style="text-align:center; font-size:16px; color:var(--gold); font-weight:900; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">Luận Chứng Năm ${targetYear} (${targetCanChi})</div>`;
+      } else if (originalTargetYear && originalTargetYear != targetYearStr) {
+          html += `<div class="borrow-banner" style="border-color: var(--good); background: rgba(46, 204, 113, 0.1);">
+                      <div class="borrow-banner-title" style="color: var(--good);">⏳ ĐANG XEM LỘ TRÌNH TƯƠNG LAI<br><span style="color:#fff; font-size:16px;">Năm ${targetYear} (${targetCanChi})</span></div>
+                      <div class="btn-back-owner" onclick="exitFutureMode()">⬅ Trở về năm khảo sát ban đầu (${originalTargetYear})</div>
+                   </div>`;
+          html += `<div style="text-align:center; font-size:16px; color:var(--gold); font-weight:900; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">Luận Chứng Năm ${targetYear} (${targetCanChi})<br><span style="font-size:13px; color:#888; display:block; margin-top:5px; font-weight:700;">Chủ Nhà Sinh Năm ${activeBirthYear} (${age} Tuổi Mụ)</span></div>`;
       } else {
           html += `<div style="text-align:center; font-size:16px; color:var(--gold); font-weight:900; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">Luận Chứng Năm ${targetYear} (${targetCanChi})<br><span style="font-size:13px; color:#888; display:block; margin-top:5px; font-weight:700;">Chủ Nhà Sinh Năm ${activeBirthYear} (${age} Tuổi Mụ)</span></div>`;
       }
@@ -518,7 +545,7 @@
       if(ttStatus && klStatus && hoStatus) {
         html += `<div class="consult-box" style="border-color:var(--gold);"><div class="consult-title" style="color:var(--gold); margin-bottom:8px;">✨ ĐẠI CÁT ĐẠI LỢI</div><p style="text-align:center; font-size:14px; line-height:1.5; color:#e8e8e8;">Năm ${targetYear} bản mệnh đắc vòng Tam Hợp tuyệt đẹp. Hoàn toàn cát lợi để tự đứng tên khởi công.</p></div>`;
       } else {
-        // CHỈ HIỆN GỢI Ý MƯỢN TUỔI VÀ TƯƠNG LAI NẾU KHÔNG PHẢI LÀ ĐANG Ở CHẾ ĐỘ MƯỢN TUỔI
+        // CHỈ HIỆN GỢI Ý MƯỢN TUỔI VÀ TƯƠNG LAI NẾU KHÔNG PHẢI LÀ ĐANG Ở CHẾ ĐỘ MƯỢN TUỔI (Tránh loạn luồng)
         if (!currentBorrowAge) {
             let goodYearsHTML = "";
             for (let y = targetYear - 70; y <= targetYear - 25; y++) {
@@ -550,7 +577,6 @@
       document.getElementById('dongtho-results').style.display = 'block';
     }
 
-    // --- LOGIC LỖ BAN ---
     const lb522 = [{n: "Quý Nhân", g: true, d: "Gia cảnh hưng vượng."}, {n: "Hiểm Họa", g: false, d: "Dễ tán tài."}, {n: "Thiên Tai", g: false, d: "Tai nạn bất ngờ."}, {n: "Thiên Tài", g: true, d: "May mắn tiền bạc."}, {n: "Nhân Lộc", g: true, d: "Công việc thuận lợi."}, {n: "Cô Độc", g: false, d: "Ly tán, cô đơn."}, {n: "Thiên Tặc", g: false, d: "Trộm cắp."}, {n: "Tể Tướng", g: true, d: "Gia đạo hạnh phúc."}];
     const lb429 = [{n: "Tài", g: true, d: "Đón tài lộc."}, {n: "Bệnh", g: false, d: "Ốm đau."}, {n: "Ly", g: false, d: "Xa cách."}, {n: "Nghĩa", g: true, d: "Gia đạo yên ấm."}, {n: "Quan", g: true, d: "Quan vận hanh thông."}, {n: "Kiếp", g: false, d: "Tai nạn."}, {n: "Hại", g: false, d: "Tranh chấp."}, {n: "Bản", g: true, d: "Hưng vượng đỗ đạt."}];
     const lb388 = [{n: "Đinh", g: true, d: "Thêm con trai."}, {n: "Hại", g: false, d: "Họa hại."}, {n: "Vượng", g: true, d: "Tiền bạc dồi dào."}, {n: "Khổ", g: false, d: "Khốn khó."}, {n: "Nghĩa", g: true, d: "Phúc lộc."}, {n: "Quan", g: true, d: "Quyền quý."}, {n: "Tử", g: false, d: "Ly tán."}, {n: "Thất", g: false, d: "Nghèo khó."}, {n: "Cát", g: true, d: "Mọi việc như ý."}, {n: "Bản", g: true, d: "Hưng vượng."}];
