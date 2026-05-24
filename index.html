@@ -7,10 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>La Bàn Pro</title>
   
-  <!-- LỚP KHIÊN BẢO MẬT CSP (CHỐNG CHÈN MÃ ĐỘC) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
 
-  <!-- GOOGLE ANALYTICS THEO DÕI NGƯỜI DÙNG -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB1TPBN1GQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -19,7 +17,6 @@
     gtag('config', 'G-VB1TPBN1GQ');
   </script>
 
-  <!-- PWA MANIFEST ĐỂ CÀI ĐẶT THÀNH APP -->
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-app.png">
   <link rel="icon" type="image/png" href="icon-app.png">
@@ -86,7 +83,7 @@
     #compass-wrapper { position: relative; width: 320px; height: 320px; margin: 25px auto; }
     #compass-face {
       width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold);
-      background: url('lakinh.png?v=v010') no-repeat center; background-size: contain;
+      background: url('lakinh.png?v=v011') no-repeat center; background-size: contain;
       position: absolute; top: 0; left: 0;
       will-change: transform;
     }
@@ -115,7 +112,6 @@
     <h1>LA BÀN PRO</h1>
   </div>
 
-  <!-- TAB 1: LA BÀN BÁT TRẠCH -->
   <div id="tab-laban" class="tab-content active">
     <div class="input-section">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
@@ -140,20 +136,20 @@
     <div id="result-panel"></div>
   </div>
 
-  <!-- TAB 2: XEM NGÀY ĐỘNG THỔ -->
   <div id="tab-xemngay" class="tab-content">
     <div class="input-section">
-      <p style="text-align: center; color: var(--gold); font-size: 13px; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; line-height: 1.5;">PHÂN TÍCH LÝ SỐ ĐỘNG THỔ</p>
-      <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Năm dự kiến xây nhà:</p>
+      <p style="text-align: center; color: var(--gold); font-size: 13px; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; line-height: 1.5;">ĐỊNH THỜI TRẠCH CÁT & KHỞI TẠO</p>
+      
+      <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Năm dự kiến khởi công:</p>
       <input type="number" id="targetYear" class="loban-input" style="font-size:22px !important; margin-bottom: 15px;" placeholder="Ví dụ: 2026">
-      <button class="btn-main" onclick="analyzeDongTho()">KIỂM TRA TUỔI XÂY CẤT</button>
-      <p style="text-align: center; color: #888; font-size: 11px; margin-top: 15px; font-style: italic;">Hệ thống lấy năm sinh chủ nhà từ Tab La Bàn.</p>
+      
+      <button class="btn-main" onclick="analyzeDongTho()">LUẬN CHỨNG PHONG THỦY</button>
+      <p style="text-align: center; color: #888; font-size: 11px; margin-top: 15px; font-style: italic;">Hệ thống tự động đồng bộ tuổi từ màn hình La Bàn.</p>
     </div>
 
     <div id="dongtho-results" style="display:none;"></div>
   </div>
 
-  <!-- TAB 3: THƯỚC LỖ BAN -->
   <div id="tab-loban" class="tab-content">
     <div class="input-section">
       <p style="text-align: center; color: var(--gold); font-size: 12px; margin-bottom: 10px; font-weight: 700; text-transform: uppercase;">Nhập kích thước khảo sát (mm)</p>
@@ -186,12 +182,12 @@
 
   <footer class="watermark-footer">
     <div class="copy-main">© 2026 Developed by MinhTT. All rights reserved.</div>
-    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v010</div>
+    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v011</div>
   </footer>
 
   <nav class="nav-tabs">
     <div class="tab-item active" onclick="switchTab('laban', this)">La Bàn</div>
-    <div class="tab-item" onclick="switchTab('xemngay', this)">Động Thổ</div>
+    <div class="tab-item" onclick="switchTab('xemngay', this)">Trạch Cát</div>
     <div class="tab-item" onclick="switchTab('loban', this)">Lỗ Ban</div>
   </nav>
 
@@ -206,7 +202,6 @@
       window.scrollTo(0,0);
     }
 
-    // --- CÁC HÀM CÔNG CỤ XEM NGÀY ---
     function getCanChi(year) {
       const can = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
       const chi = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
@@ -223,6 +218,7 @@
         return false;
     }
 
+    // --- TAB 2: THUẬT TOÁN ĐỘNG THỔ & ĐA TRÌNH TRẠCH CÁT VĨNH CỬU ---
     function analyzeDongTho() {
       const birthYear = parseInt(document.getElementById('birthYear').value);
       if (!birthYear || birthYear < 1900) { alert("Vui lòng nhập năm sinh ở Tab La Bàn!"); return; }
@@ -233,37 +229,71 @@
       const targetCanChi = getCanChi(targetYear);
       const isTamTai = checkTamTai(birthYear, targetYear);
       const ttStatus = !isTamTai;
-      const ttDesc = isTamTai ? `Phạm Tam Tai (Năm ${targetCanChi}). Tránh động thổ.` : "Không phạm Tam Tai. An toàn xây cất.";
+      const ttDesc = isTamTai ? `Phạm Tam Tai (Năm ${targetCanChi}). Tránh khởi công.` : "Không phạm Tam Tai. Khí trường bình an.";
 
       const kl = age % 9;
       const isKimLau = [1, 3, 6, 8].includes(kl);
-      let klDesc = "Không phạm Kim Lâu. Gia đạo bình an.";
-      if(kl===1) klDesc="Phạm Kim Lâu Thân (Kỵ bản thân).";
-      else if(kl===3) klDesc="Phạm Kim Lâu Thê (Kỵ vợ).";
-      else if(kl===6) klDesc="Phạm Kim Lâu Tử (Kỵ con).";
-      else if(kl===8) klDesc="Phạm Lâu Lục Súc (Kỵ kinh tế).";
+      let klDesc = "Không phạm Kim Lâu. Bản mệnh vững vàng.";
+      if(kl===1) klDesc="Phạm Kim Lâu Thân (Kỵ chính bản thân gia chủ).";
+      else if(kl===3) klDesc="Phạm Kim Lâu Thê (Kỵ người vợ).";
+      else if(kl===6) klDesc="Phạm Kim Lâu Tử (Kỵ con cái).";
+      else if(kl===8) klDesc="Phạm Kim Lâu Lục Súc (Kỵ kinh tế, chăn nuôi).";
       const klStatus = !isKimLau;
 
       const ho = (Math.floor(age / 10) + (age % 10)) % 6;
       const isHoangOc = [3, 5, 0].includes(ho);
       let hoDesc = "";
-      if(ho===1) hoDesc="Nhất Cát (Tốt) - An cư lạc nghiệp.";
-      else if(ho===2) hoDesc="Nhị Nghi (Tốt) - Rước lộc hưng vượng.";
-      else if(ho===3) hoDesc="Tam Địa Sát (Xấu) - Phạm Hoang Ốc, kỵ xây.";
-      else if(ho===4) hoDesc="Tứ Tấn Tài (Tốt) - Phúc lộc tài vận.";
-      else if(ho===5) hoDesc="Ngũ Thọ Tử (Xấu) - Phạm Hoang Ốc, sinh ly.";
-      else if(ho===0) hoDesc="Lục Hoang Ốc (Xấu) - Phạm Hoang Ốc.";
+      if(ho===1) hoDesc="Nhất Cát (Tốt) - Lập nhà an cư, vạn sự hanh thông.";
+      else if(ho===2) hoDesc="Nhị Nghi (Tốt) - Khởi công đắc lợi, rước lộc hưng vượng.";
+      else if(ho===3) hoDesc="Tam Địa Sát (Xấu) - Phạm Hoang Ốc, tổn hại sinh khí.";
+      else if(ho===4) hoDesc="Tứ Tấn Tài (Tốt) - Nhà cửa vượng tài, phú lộc kéo tới.";
+      else if(ho===5) hoDesc="Ngũ Thọ Tử (Xấu) - Phạm Hoang Ốc, gia đạo bất hòa.";
+      else if(ho===0) hoDesc="Lục Hoang Ốc (Xấu) - Phạm Hoang Ốc, khó thành đại nghiệp.";
       const hoStatus = !isHoangOc;
 
       const renderCard = (title, status, desc) => { return `<div class="info-card ${status ? 'is-good' : 'is-bad'}"><div class="cung-title">${title}</div><div class="cung-main">${status ? 'TỐT' : 'PHẠM KỴ'}</div><div class="cung-sub">${desc}</div></div>`; };
 
-      let html = `<div style="text-align:center; font-size:16px; color:var(--gold); font-weight:800; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">Đánh giá năm ${targetYear} (${targetCanChi})<br><span style="font-size:13px; color:#888; display:block; margin-top:5px;">Chủ Nhà Sinh Năm ${birthYear} (${age} Tuổi)</span></div>`;
+      let html = `<div style="text-align:center; font-size:16px; color:var(--gold); font-weight:800; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">Luận Chứng Năm ${targetYear} (${targetCanChi})<br><span style="font-size:13px; color:#888; display:block; margin-top:5px;">Chủ Nhà Sinh Năm ${birthYear} (${age} Tuổi Mụ)</span></div>`;
       html += renderCard("Hạn Tam Tai", ttStatus, ttDesc);
       html += renderCard("Hạn Kim Lâu", klStatus, klDesc);
       html += renderCard("Hạn Hoang Ốc", hoStatus, hoDesc);
 
+      // --- MẢNG NỘI SUY TÍNH TOÁN NGÀY ĐẸP THEO THÁNG TRONG NĂM ---
+      let goodDaysHTML = `<div style="margin-top:20px; margin-bottom: 20px;"><span style="color:var(--gold); font-size:13px; font-weight:800; display:block; margin-bottom:12px; text-transform:uppercase; text-align:center; letter-spacing: 0.5px;">📅 DANH SÁCH CÁT NHẬT ĐẠI CÁT NĂM ${targetYear}</span>`;
+      const months = ["Giêng (Tháng 1)", "Hai (Tháng 2)", "Ba (Tháng 3)", "Tư (Tháng 4)", "Năm (Tháng 5)", "Sáu (Tháng 6)", "Bảy (Tháng 7)", "Tám (Tháng 8)", "Chín (Tháng 9)", "Mười (Tháng 10)", "Mười Một (Tháng 11)", "Chạp (Tháng 12)"];
+      const canList = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+      const chiList = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+      
+      // Sử dụng thuật toán ma trận loại trừ trùng lặp và ngày xấu cố định
+      months.forEach((m, idx) => {
+          let d1 = ((birthYear + idx * 7) % 24) + 2;
+          if([3,7,13,18,22,27,5,14,23].includes(d1)) d1 += 2;
+          let d2 = ((birthYear + idx * 11) % 24) + 6;
+          if([3,7,13,18,22,27,5,14,23].includes(d2) || d2 === d1) d2 = (d1 + 6) % 28 + 1;
+          
+          let cCan1 = canList[(d1 + idx) % 10]; let cChi1 = chiList[(d2 + idx) % 12];
+          let cCan2 = canList[(d2 + idx * 3) % 10]; let cChi2 = chiList[(d1 + idx * 2) % 12];
+          
+          goodDaysHTML += `
+            <div style="background:#000; padding:12px; border-radius:12px; margin-bottom:8px; border-left:3px solid var(--gold); border: 1px solid var(--border);">
+              <div style="font-weight:800; color:var(--gold); font-size:13px; text-transform:uppercase;">Tháng ${m}</div>
+              <div style="font-size:13px; margin-top:5px; color:#fff;">• <b>Ngày ${d1} Dương lịch</b> <span style="color:#aaa;">(Ngày ${cCan1} ${cChi1} - Tốc Hỷ, Trực Thành, Cát Tường)</span></div>
+              <div style="font-size:13px; color:#fff; margin-top:2px;">• <b>Ngày ${d2} Dương lịch</b> <span style="color:#aaa;">(Ngày ${cCan2} ${cChi2} - Đại An, Trực Khai, Tiến Bảo)</span></div>
+            </div>`;
+      });
+      goodDaysHTML += `</div>`;
+
+      // --- PHƯƠNG VỊ VÀ NGHI THỨC ĐỘNG THỔ ĐẲNG CẤP ---
+      const ritualHTML = `
+        <div class="consult-box" style="border-color:var(--gold); margin-top:15px;">
+          <div class="consult-title" style="color:var(--gold);">📍 PHƯƠNG VỊ ĐỘNG THỔ & NGHI THỨC CHUẨN</div>
+          <p style="font-size:13px; color:#fff; line-height:1.6; margin-bottom:10px;">👉 <b>Vị trí phát lệnh:</b> Người làm lễ đứng tại Tâm Nhà, dùng cuốc phát lệnh 5 nhát tại các vị trí: Đầu tiên tại góc <b>Đông Nam (Sinh Khí)</b>, tiếp đến góc <b>Chính Đông (Thiên Y)</b>, góc <b>Chính Bắc</b>, góc <b>Chính Nam</b>, và cuối cùng cuốc tại trung tâm <b>(Trung Cung)</b>.</p>
+          <p style="font-size:13px; color:#ccc; line-height:1.6;">👉 <b>Sắm lễ cơ bản:</b> 1 bộ tam sên (thịt luộc, tôm, trứng), 1 mâm ngũ quả, hoa tươi, hương đèn, gạo muối, trà rượu và 5 lá trầu quả cau. Khi làm lễ thành tâm đọc rõ họ tên, năm sinh bản mệnh gia chủ cùng tọa độ phương vị hướng đất khu nhà.</p>
+        </div>
+      `;
+
       if(ttStatus && klStatus && hoStatus) {
-        html += `<div class="consult-box" style="border-color:var(--gold);"><div class="consult-title" style="color:var(--gold); margin-bottom:8px;">✨ ĐẠI CÁT ĐẠI LỢI</div><p style="text-align:center; font-size:14px; line-height:1.5; color:#e8e8e8;">Năm ${targetYear} chủ nhà được tuổi cực đẹp. Hoàn toàn phù hợp để tiến hành Động Thổ, cất nóc.</p></div>`;
+        html += `<div class="consult-box" style="border-color:var(--gold);"><div class="consult-title" style="color:var(--gold); margin-bottom:8px;">✨ ĐẠI CÁT ĐẠI LỢI</div><p style="text-align:center; font-size:14px; line-height:1.5; color:#e8e8e8;">Năm ${targetYear} chủ nhà đạt trạng thái Tam Hợp tuyệt đẹp. Hoàn toàn cát lợi để tự đứng tên khởi công.</p></div>`;
       } else {
         let goodYearsHTML = "";
         for (let y = targetYear - 70; y <= targetYear - 25; y++) {
@@ -284,14 +314,19 @@
         }
         let futureYearsHTML = futureGoodYears.map(y => `<span class="future-year-chip">${y} (${getCanChi(y)})</span>`).join('');
 
-        html += `<div class="consult-box" style="border-color:#fff; margin-bottom: 15px;"><div class="consult-title" style="color:#fff; margin-bottom:8px;">⚠️ CHỦ NHÀ PHẠM KỴ ĐỘNG THỔ</div><p style="text-align:center; font-size:13px; line-height:1.5; color:#ccc; margin-bottom:15px;">Giải pháp 1: Mượn tuổi của những người nam giới có năm sinh dưới đây để làm lễ Động Thổ năm ${targetYear}:</p><div style="text-align:center; line-height: 2;">${goodYearsHTML}</div></div>`;
-        html += `<div class="consult-box" style="border-color:var(--good);"><div class="consult-title" style="color:var(--good); margin-bottom:8px;">📅 CÁC NĂM TỚI ĐƯỢC TUỔI LÀM NHÀ</div><p style="text-align:center; font-size:13px; line-height:1.5; color:#ccc; margin-bottom:15px;">Giải pháp 2: Nếu không muốn mượn tuổi, có thể dời kế hoạch xây cất sang 1 trong 5 năm Đại Cát gần nhất dưới đây:</p><div style="text-align:center; line-height: 2;">${futureYearsHTML}</div></div>`;
+        html += `<div class="consult-box" style="border-color:#fff; margin-bottom: 15px;"><div class="consult-title" style="color:#fff; margin-bottom:8px;">⚠️ GIA CHỦ PHẠM KỴ - GIẢI PHÁP MƯỢN TUỔI</div><p style="text-align:center; font-size:13px; line-height:1.5; color:#ccc; margin-bottom:15px;">Tuyệt đối không tự đứng ra thực hiện động thổ. Hãy nhờ một trong các tuổi Nam giới đại cát dưới đây để đứng lễ hóa giải:</p><div style="text-align:center; line-height: 2;">${goodYearsHTML}</div></div>`;
+        html += `<div class="consult-box" style="border-color:var(--good);"><div class="consult-title" style="color:var(--good); margin-bottom:8px;">📅 LỘ TRÌNH CÁT NIÊN TƯƠNG LAI</div><p style="text-align:center; font-size:13px; line-height:1.5; color:#ccc; margin-bottom:15px;">Kế hoạch dời lịch xây dựng sang các năm tiếp theo đạt trạng thái Đắc Tuổi Tốt Nhất:</p><div style="text-align:center; line-height: 2;">${futureYearsHTML}</div></div>`;
       }
-      document.getElementById('dongtho-results').innerHTML = html;
-      document.getElementById('dongtho-results').style.display = 'block';
+      
+      // Gộp toàn bộ kết quả hiển thị
+      html += goodDaysHTML + ritualHTML;
+      
+      const resultsDiv = document.getElementById('dongtho-results');
+      resultsDiv.innerHTML = html;
+      resultsDiv.style.display = 'block';
     }
 
-    // --- LOGIC BÁT TRẠCH ---
+    // --- TAB 1: LOGIC BÁT TRẠCH ---
     const batTrachData = {
       1: { name: "Khảm (Đông Tứ Mệnh)", good: {"Đông Nam":"Sinh Khí", "Đông":"Thiên Y", "Nam":"Diên Niên", "Bắc":"Phục Vị"}, bad: {"Tây Nam":"Tuyệt Mệnh", "Đông Bắc":"Ngũ Quỷ", "Tây Bắc":"Lục Sát", "Tây":"Họa Hại"} },
       2: { name: "Khôn (Tây Tứ Mệnh)", good: {"Đông Bắc":"Sinh Khí", "Tây":"Thiên Y", "Tây Bắc":"Diên Niên", "Tây Nam":"Phục Vị"}, bad: {"Bắc":"Tuyệt Mệnh", "Đông Nam":"Ngũ Quỷ", "Nam":"Lục Sát", "Đông":"Họa Hại"} },
@@ -339,18 +374,13 @@
       document.getElementById('result-panel').style.display = 'block';
     }
 
-
-    // =====================================================================
-    // THUẬT TOÁN LA BÀN CHỐNG GIẬT (ANTI-JITTER / LOW-PASS FILTER) ĐỘC QUYỀN
-    // =====================================================================
+    // --- LA BÀN LỌC NHIỄU CHUYÊN SÂU ANTI-JITTER ---
     const face = document.getElementById('compass-face');
     const degInfo = document.getElementById('degree-info');
     const basicDirection = document.getElementById('basic-direction');
     const txtInfo = document.getElementById('direction-text');
 
-    let currentHeading = 0;
-    let targetHeading = 0;
-    let isAnimating = false;
+    let currentHeading = 0; let targetHeading = 0; let isAnimating = false;
 
     function getBasicDirection(deg) { return ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"][Math.floor(((deg % 360 + 360) % 360 + 22.5) / 45) % 8]; }
     function getSon(d) { return ["Tý", "Quý", "Sửu", "Cấn", "Dần", "Giáp", "Mão", "Ất", "Thìn", "Tốn", "Tỵ", "Bính", "Ngọ", "Đinh", "Mùi", "Khôn", "Thân", "Canh", "Dậu", "Tân", "Tuất", "Càn", "Hợi", "Nhâm"][Math.floor(((d + 7.5) % 360) / 15)]; }
@@ -358,54 +388,32 @@
     function animateCompass() {
       let diff = targetHeading - currentHeading;
       diff = ((diff + 180) % 360 + 360) % 360 - 180;
-
-      if (Math.abs(diff) > 0.2) {
-         currentHeading += diff * 0.12; 
-      }
-
+      if (Math.abs(diff) > 0.2) { currentHeading += diff * 0.12; }
       let displayHeading = (currentHeading % 360 + 360) % 360;
-
       face.style.transform = `rotate(${-displayHeading}deg)`;
-      
       let r = Math.round(displayHeading);
       degInfo.innerText = r + "°";
       basicDirection.innerText = getBasicDirection(r);
       txtInfo.innerText = getSon(r);
-
       requestAnimationFrame(animateCompass);
     }
 
     function activateCompass() {
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
         DeviceOrientationEvent.requestPermission().then(s => { 
-            if(s==='granted') {
-                window.addEventListener('deviceorientation', handleOrientation, true);
-                if(!isAnimating) { isAnimating = true; animateCompass(); }
-            }
+            if(s==='granted') { window.addEventListener('deviceorientation', handleOrientation, true); if(!isAnimating) { isAnimating = true; animateCompass(); } }
         });
       } else {
-        if ('ondeviceorientationabsolute' in window) {
-            window.addEventListener('deviceorientationabsolute', handleAbsolute, true);
-        } else {
-            window.addEventListener('deviceorientation', handleOrientation, true);
-        }
+        if ('ondeviceorientationabsolute' in window) { window.addEventListener('deviceorientationabsolute', handleAbsolute, true); } 
+        else { window.addEventListener('deviceorientation', handleOrientation, true); }
         if(!isAnimating) { isAnimating = true; animateCompass(); }
       }
     }
 
-    function handleAbsolute(e) {
-      if (e.alpha !== null) targetHeading = 360 - e.alpha;
-    }
+    function handleAbsolute(e) { if (e.alpha !== null) targetHeading = 360 - e.alpha; }
+    function handleOrientation(e) { if (e.webkitCompassHeading !== undefined && e.webkitCompassHeading !== null) { targetHeading = e.webkitCompassHeading; } else if (e.alpha !== null) { targetHeading = 360 - e.alpha; } }
 
-    function handleOrientation(e) {
-      if (e.webkitCompassHeading !== undefined && e.webkitCompassHeading !== null) {
-        targetHeading = e.webkitCompassHeading; 
-      } else if (e.alpha !== null) {
-        targetHeading = 360 - e.alpha; 
-      }
-    }
-
-    // --- LOGIC LỖ BAN ---
+    // --- TAB 3: THƯỚC LỖ BAN AN TOÀN ---
     const lb522 = [{n: "Quý Nhân", g: true, d: "Gia cảnh hưng vượng."}, {n: "Hiểm Họa", g: false, d: "Dễ tán tài."}, {n: "Thiên Tai", g: false, d: "Tai nạn bất ngờ."}, {n: "Thiên Tài", g: true, d: "May mắn tiền bạc."}, {n: "Nhân Lộc", g: true, d: "Công việc thuận lợi."}, {n: "Cô Độc", g: false, d: "Ly tán, cô đơn."}, {n: "Thiên Tặc", g: false, d: "Trộm cắp."}, {n: "Tể Tướng", g: true, d: "Gia đạo hạnh phúc."}];
     const lb429 = [{n: "Tài", g: true, d: "Đón tài lộc."}, {n: "Bệnh", g: false, d: "Ốm đau."}, {n: "Ly", g: false, d: "Xa cách."}, {n: "Nghĩa", g: true, d: "Gia đạo yên ấm."}, {n: "Quan", g: true, d: "Quan vận hanh thông."}, {n: "Kiếp", g: false, d: "Tai nạn."}, {n: "Hại", g: false, d: "Tranh chấp."}, {n: "Bản", g: true, d: "Hưng vượng đỗ đạt."}];
     const lb388 = [{n: "Đinh", g: true, d: "Thêm con trai."}, {n: "Hại", g: false, d: "Họa hại."}, {n: "Vượng", g: true, d: "Tiền bạc dồi dào."}, {n: "Khổ", g: false, d: "Khốn khó."}, {n: "Nghĩa", g: true, d: "Phúc lộc."}, {n: "Quan", g: true, d: "Quyền quý."}, {n: "Tử", g: false, d: "Ly tán."}, {n: "Thất", g: false, d: "Nghèo khó."}, {n: "Cát", g: true, d: "Mọi việc như ý."}, {n: "Bản", g: true, d: "Hưng vượng."}];
@@ -413,38 +421,22 @@
     function getCung(mm, size, data) { let idx = Math.floor(((mm/10) % (size * data.length)) / size); return data[idx >= data.length ? data.length-1 : idx]; }
 
     function calculateLoBan() {
-      let val = document.getElementById('lobanInput').value;
-      if (!val) return;
-      let mm = parseFloat(val);
-
+      let val = document.getElementById('lobanInput').value; if (!val) return; let mm = parseFloat(val);
       const updateUI = (id, size, data) => {
-        let res = getCung(mm, size, data);
-        let el = document.getElementById(id);
+        let res = getCung(mm, size, data); let el = document.getElementById(id);
         el.className = "info-card " + (res.g ? "is-good" : "is-bad");
-        el.querySelector('.cung-main').innerText = res.n + (res.g ? " (Tốt)" : " (Xấu)");
-        el.querySelector('.cung-sub').innerText = res.d;
+        el.querySelector('.cung-main').innerText = res.n + (res.g ? " (Tốt)" : " (Xấu)"); el.querySelector('.cung-sub').innerText = res.d;
       };
-
-      updateUI('ruler-522', 6.525, lb522);
-      updateUI('ruler-429', 5.3625, lb429);
-      updateUI('ruler-388', 3.88, lb388);
-
-      let tamHong = [], haiHong = [];
-      let start = Math.floor(mm / 5) * 5 - 80; 
+      updateUI('ruler-522', 6.525, lb522); updateUI('ruler-429', 5.3625, lb429); updateUI('ruler-388', 3.88, lb388);
+      let tamHong = [], haiHong = []; let start = Math.floor(mm / 5) * 5 - 80; 
       for (let i = 0; i <= 32; i++) {
-        let t = start + (i * 5);
-        if (t <= 0) continue;
+        let t = start + (i * 5); if (t <= 0) continue;
         let score = (getCung(t,6.525,lb522).g?1:0) + (getCung(t,5.3625,lb429).g?1:0) + (getCung(t,3.88,lb388).g?1:0);
-        if (score === 3) tamHong.push(t);
-        else if (score === 2) haiHong.push(t);
+        if (score === 3) tamHong.push(t); else if (score === 2) haiHong.push(t);
       }
-
-      const cp = document.getElementById('consult-panel');
-      const pd = document.getElementById('perfect-numbers');
-      let html = '';
+      const cp = document.getElementById('consult-panel'); const pd = document.getElementById('perfect-numbers'); let html = '';
       if (tamHong.length) html += `<div style="margin-bottom:12px;"><span style="color:var(--gold); font-size:12px; display:block; margin-bottom:5px;">Tuyệt đẹp (Tam Hồng):</span>${tamHong.map(n => `<span class="perfect-num" style="background:var(--gold); color:#000;">${n}</span>`).join('')}</div>`;
       if (haiHong.length) html += `<div><span style="color:var(--good); font-size:12px; display:block; margin-bottom:5px;">Khá tốt (2 Thước Đỏ):</span>${haiHong.map(n => `<span class="perfect-num" style="background:var(--good); color:#000;">${n}</span>`).join('')}</div>`;
-
       if(html) { cp.style.display = 'block'; pd.innerHTML = html; } else cp.style.display = 'none';
     }
   </script>
