@@ -78,7 +78,7 @@
     .color-dot { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #111; color: #fff; border: 1px solid #333; }
     
     #compass-wrapper { position: relative; width: 320px; height: 320px; margin: 25px auto; }
-    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v015') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
+    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v016') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
     
     #hk-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
     .star-node { position: absolute; width: 40px; height: 40px; background: rgba(0,0,0,0.8); border: 1px solid var(--hk-star); border-radius: 50%; color: var(--hk-star); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; transform: translate(-50%, -50%); }
@@ -97,9 +97,43 @@
     .watermark-footer { width: 100%; text-align: center; padding: 20px 0 120px 0; border-top: 1px solid #222; margin-top: 30px; }
     .copy-main { font-size: 11px; font-weight: 800; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
     .copy-sub { font-size: 10px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 2px;}
+
+    /* CUSTOM ALERT (LUXURY NOTIFICATION) */
+    .custom-alert-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7); z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      animation: fadeInAlert 0.3s ease;
+    }
+    .custom-alert-box {
+      background: linear-gradient(135deg, #1e1e1e, #0a0a0a);
+      border: 1px solid var(--gold); border-radius: 20px;
+      padding: 30px 20px; width: 85%; max-width: 340px; text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+      transform: translateY(0); animation: slideUpAlert 0.3s ease;
+    }
+    .custom-alert-icon { font-size: 34px; margin-bottom: 12px; line-height: 1; }
+    .custom-alert-title { color: var(--gold); font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;}
+    .custom-alert-message { color: #e8e8e8; font-size: 14px; font-weight: 600; line-height: 1.5; margin-bottom: 25px; }
+    .custom-alert-btn {
+      background: var(--gold); color: #000; border: none; padding: 14px 40px;
+      border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+    }
+    @keyframes fadeInAlert { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUpAlert { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   </style>
 </head>
 <body>
+
+  <div id="custom-alert" class="custom-alert-overlay" style="display: none;">
+    <div class="custom-alert-box">
+      <div class="custom-alert-icon">⚠️</div>
+      <div class="custom-alert-title">THÔNG BÁO TỪ HỆ THỐNG</div>
+      <div class="custom-alert-message" id="custom-alert-msg">Nội dung thông báo</div>
+      <button class="custom-alert-btn" onclick="closeCustomAlert()">ĐÃ HIỂU</button>
+    </div>
+  </div>
 
   <div class="header">
     <div class="subtitle">Kiến Trúc Xây Dựng Thanh Hòa</div>
@@ -175,7 +209,7 @@
 
   <footer class="watermark-footer">
     <div class="copy-main">© 2026 DEVELOPED BY MINHTT. ALL RIGHTS RESERVED.</div>
-    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v015 STANDBY</div>
+    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v016 PRO-UI</div>
   </footer>
 
   <nav class="nav-tabs">
@@ -186,6 +220,15 @@
 
   <script>
     document.getElementById('targetYear').value = new Date().getFullYear();
+
+    // HỆ THỐNG CUSTOM ALERT ĐẲNG CẤP
+    function showCustomAlert(msg) {
+      document.getElementById('custom-alert-msg').innerText = msg;
+      document.getElementById('custom-alert').style.display = 'flex';
+    }
+    function closeCustomAlert() {
+      document.getElementById('custom-alert').style.display = 'none';
+    }
 
     function switchTab(id, el) {
       document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
@@ -203,7 +246,6 @@
       document.getElementById('input-bt').style.display = (type === 'BT') ? 'block' : 'none';
       document.getElementById('hk-layer').style.display = (type === 'HK') ? 'block' : 'none';
       document.getElementById('result-panel').innerHTML = '';
-      // Trả lại trạng thái sạch sẽ khi chuyển tab
       if(type === 'BT') {
         const yearInput = document.getElementById('birthYear').value;
         if(yearInput) runExpertAnalysis();
@@ -302,7 +344,7 @@
     function runExpertAnalysis() {
       if(currentSchool !== 'BT') return;
       const yearStr = document.getElementById('birthYear').value;
-      if (!yearStr) { alert("Vui lòng nhập năm sinh của gia chủ!"); return; }
+      if (!yearStr) { showCustomAlert("Vui lòng nhập năm sinh của gia chủ để phân tích bát trạch!"); return; }
       const year = parseInt(yearStr);
       
       const gender = document.getElementById('gender').value;
@@ -385,7 +427,7 @@
                 monthHTML += `
                   <div style="margin-bottom: 8px;">
                     <div style="font-size:14px; color:#fff;">• Ngày <b>${day < 10 ? '0'+day : day}/${month < 10 ? '0'+month : month}/${targetYear}</b> <span style="color:var(--good); font-weight:700; font-size: 13px;">(Âm: ${lDay < 10 ? '0'+lDay : lDay}/${lMonth < 10 ? '0'+lMonth : lMonth})</span></div>
-                    <div style="font-size:12px; color:#aaa; margin-top:3px; padding-left: 12px; font-style:italic;">Bát Tự: Ngày ${dayCan} ${dayChi} - Đắc khí, Phù hợp cất nóc khởi tạo.</div>
+                    <div style="font-size:12px; color:#aaa; margin-top:3px; padding-left: 12px; font-style:italic;">Bát Tự: Ngày ${dayCan} ${dayChi} - Đắc khí, Phù hợp khởi tạo.</div>
                   </div>`;
                 goodDaysCount++; hasAnyGoodDay = true;
             }
@@ -398,7 +440,7 @@
 
     function analyzeDongTho() {
       const birthYearStr = document.getElementById('birthYear').value;
-      if (!birthYearStr) { alert("Vui lòng nhập năm sinh ở Tab La Bàn trước khi luận chứng!"); return; }
+      if (!birthYearStr) { showCustomAlert("Vui lòng thiết lập Năm sinh ở Tab La Bàn trước khi luận chứng Trạch Cát!"); return; }
       const birthYear = parseInt(birthYearStr);
 
       const targetYear = parseInt(document.getElementById('targetYear').value) || new Date().getFullYear();
