@@ -50,7 +50,6 @@
     h1 { font-size: 24px; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: 2px;}
     .subtitle { font-size: 10px; color: #aaa; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;}
 
-    /* CÔNG TẮC TRƯỜNG PHÁI */
     .school-selector { display: flex; background: #1a1a1a; border-radius: 50px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--border); }
     .school-btn { flex: 1; padding: 10px 15px; border-radius: 40px; font-size: 11px; font-weight: 800; color: #666; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
     .school-btn.active { background: var(--gold); color: #000; box-shadow: 0 4px 15px rgba(212,175,55,0.3); }
@@ -79,9 +78,8 @@
     .color-dot { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #111; color: #fff; border: 1px solid #333; }
     
     #compass-wrapper { position: relative; width: 320px; height: 320px; margin: 25px auto; }
-    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v014') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
+    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v015') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
     
-    /* LAYER HUYỀN KHÔNG NẰM TRONG LA BÀN */
     #hk-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
     .star-node { position: absolute; width: 40px; height: 40px; background: rgba(0,0,0,0.8); border: 1px solid var(--hk-star); border-radius: 50%; color: var(--hk-star); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; transform: translate(-50%, -50%); }
 
@@ -117,7 +115,7 @@
 
     <div id="input-bt" class="input-section">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-        <input type="number" id="birthYear" placeholder="Năm sinh" value="1991">
+        <input type="number" id="birthYear" placeholder="Năm sinh">
         <select id="gender">
           <option value="nam">Nam</option>
           <option value="nu">Nữ</option>
@@ -177,7 +175,7 @@
 
   <footer class="watermark-footer">
     <div class="copy-main">© 2026 DEVELOPED BY MINHTT. ALL RIGHTS RESERVED.</div>
-    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v014 LUXURY</div>
+    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v015 STANDBY</div>
   </footer>
 
   <nav class="nav-tabs">
@@ -189,7 +187,6 @@
   <script>
     document.getElementById('targetYear').value = new Date().getFullYear();
 
-    // CHUYỂN TAB CƠ BẢN
     function switchTab(id, el) {
       document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
@@ -198,7 +195,6 @@
       window.scrollTo(0,0);
     }
 
-    // CHUYỂN ĐỔI TRƯỜNG PHÁI
     let currentSchool = 'BT';
     function setSchool(type) {
       currentSchool = type;
@@ -207,13 +203,14 @@
       document.getElementById('input-bt').style.display = (type === 'BT') ? 'block' : 'none';
       document.getElementById('hk-layer').style.display = (type === 'HK') ? 'block' : 'none';
       document.getElementById('result-panel').innerHTML = '';
-      if(type === 'BT') runExpertAnalysis();
+      // Trả lại trạng thái sạch sẽ khi chuyển tab
+      if(type === 'BT') {
+        const yearInput = document.getElementById('birthYear').value;
+        if(yearInput) runExpertAnalysis();
+      }
       else updateHKResults();
     }
 
-    // =======================================================
-    // PHẦN 1: LA BÀN CHỐNG GIẬT (DÙNG CHUNG CHO CẢ BT VÀ HK)
-    // =======================================================
     let currentHeading = 0; let targetHeading = 0; let isAnimating = false;
 
     function getBasicDirection(deg) { return ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"][Math.floor(((deg % 360 + 360) % 360 + 22.5) / 45) % 8]; }
@@ -258,9 +255,6 @@
     function handleAbsolute(e) { if (e.alpha !== null) targetHeading = 360 - e.alpha; }
     function handleOrientation(e) { if (e.webkitCompassHeading !== undefined && e.webkitCompassHeading !== null) { targetHeading = e.webkitCompassHeading; } else if (e.alpha !== null) { targetHeading = 360 - e.alpha; } }
 
-    // =======================================================
-    // PHẦN 2: HUYỀN KHÔNG VẬN 9
-    // =======================================================
     const vanTinh9 = { "N": 1, "SW": 2, "E": 3, "SE": 4, "NW": 6, "W": 7, "NE": 8, "S": 9 };
     const annualStars2026 = { "N": 8, "SW": 9, "E": 1, "SE": 2, "NW": 4, "W": 5, "NE": 6, "S": 7 };
 
@@ -284,9 +278,6 @@
       Object.keys(vanTinh9).forEach(k => { document.getElementById('star-'+k).innerText = vanTinh9[k]; });
     }
 
-    // =======================================================
-    // PHẦN 3: BÁT TRẠCH ĐẦY ĐỦ CHI TIẾT (FULL MÀU SẮC ĐÃ KHÓA CỦA V011)
-    // =======================================================
     const batTrachData = {
       1: { name: "Khảm (Đông Tứ Mệnh)", good: {"Đông Nam":"Sinh Khí", "Đông":"Thiên Y", "Nam":"Diên Niên", "Bắc":"Phục Vị"}, bad: {"Tây Nam":"Tuyệt Mệnh", "Đông Bắc":"Ngũ Quỷ", "Tây Bắc":"Lục Sát", "Tây":"Họa Hại"} },
       2: { name: "Khôn (Tây Tứ Mệnh)", good: {"Đông Bắc":"Sinh Khí", "Tây":"Thiên Y", "Tây Bắc":"Diên Niên", "Tây Nam":"Phục Vị"}, bad: {"Bắc":"Tuyệt Mệnh", "Đông Nam":"Ngũ Quỷ", "Nam":"Lục Sát", "Đông":"Họa Hại"} },
@@ -310,7 +301,10 @@
 
     function runExpertAnalysis() {
       if(currentSchool !== 'BT') return;
-      const year = parseInt(document.getElementById('birthYear').value) || 1991;
+      const yearStr = document.getElementById('birthYear').value;
+      if (!yearStr) { alert("Vui lòng nhập năm sinh của gia chủ!"); return; }
+      const year = parseInt(yearStr);
+      
       const gender = document.getElementById('gender').value;
       let sum = 0; String(year).split('').forEach(d => sum += parseInt(d));
       while(sum > 9) { let t = 0; String(sum).split('').forEach(d => t += parseInt(d)); sum = t; }
@@ -335,9 +329,6 @@
       document.getElementById('result-panel').style.display = 'block';
     }
 
-    // =======================================================
-    // PHẦN 4: TRẠCH CÁT (FULL 100% CHI TIẾT TỪ V011 - ĐÃ FIX LỖI LOAD MẠNG)
-    // =======================================================
     function getCanChi(year) {
       const can = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
       const chi = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
@@ -354,7 +345,6 @@
     }
 
     function generateGoodDays(birthYear, targetYear) {
-        // Cảnh báo an toàn nếu thư viện JSdelivr bị nghẽn cục bộ
         if (typeof Solar === 'undefined') {
             return `<div style="background: rgba(231,76,60,0.1); border: 1px solid var(--bad); padding: 15px; border-radius: 12px; margin-top: 20px; text-align: center;">
                       <span style="color:var(--bad); font-weight:900; font-size: 14px;">⚠️ HỆ THỐNG ĐANG ĐỒNG BỘ THIÊN VĂN</span><br>
@@ -407,8 +397,9 @@
     }
 
     function analyzeDongTho() {
-      const birthYear = parseInt(document.getElementById('birthYear').value);
-      if (!birthYear || birthYear < 1900) { alert("Vui lòng nhập năm sinh ở Tab La Bàn!"); return; }
+      const birthYearStr = document.getElementById('birthYear').value;
+      if (!birthYearStr) { alert("Vui lòng nhập năm sinh ở Tab La Bàn trước khi luận chứng!"); return; }
+      const birthYear = parseInt(birthYearStr);
 
       const targetYear = parseInt(document.getElementById('targetYear').value) || new Date().getFullYear();
       const age = targetYear - birthYear + 1; 
@@ -485,9 +476,6 @@
       document.getElementById('dongtho-results').style.display = 'block';
     }
 
-    // =======================================================
-    // PHẦN 5: THƯỚC LỖ BAN (FULL BẢN CHUẨN)
-    // =======================================================
     const lb522 = [{n: "Quý Nhân", g: true, d: "Gia cảnh hưng vượng."}, {n: "Hiểm Họa", g: false, d: "Dễ tán tài."}, {n: "Thiên Tai", g: false, d: "Tai nạn bất ngờ."}, {n: "Thiên Tài", g: true, d: "May mắn tiền bạc."}, {n: "Nhân Lộc", g: true, d: "Công việc thuận lợi."}, {n: "Cô Độc", g: false, d: "Ly tán, cô đơn."}, {n: "Thiên Tặc", g: false, d: "Trộm cắp."}, {n: "Tể Tướng", g: true, d: "Gia đạo hạnh phúc."}];
     const lb429 = [{n: "Tài", g: true, d: "Đón tài lộc."}, {n: "Bệnh", g: false, d: "Ốm đau."}, {n: "Ly", g: false, d: "Xa cách."}, {n: "Nghĩa", g: true, d: "Gia đạo yên ấm."}, {n: "Quan", g: true, d: "Quan vận hanh thông."}, {n: "Kiếp", g: false, d: "Tai nạn."}, {n: "Hại", g: false, d: "Tranh chấp."}, {n: "Bản", g: true, d: "Hưng vượng đỗ đạt."}];
     const lb388 = [{n: "Đinh", g: true, d: "Thêm con trai."}, {n: "Hại", g: false, d: "Họa hại."}, {n: "Vượng", g: true, d: "Tiền bạc dồi dào."}, {n: "Khổ", g: false, d: "Khốn khó."}, {n: "Nghĩa", g: true, d: "Phúc lộc."}, {n: "Quan", g: true, d: "Quyền quý."}, {n: "Tử", g: false, d: "Ly tán."}, {n: "Thất", g: false, d: "Nghèo khó."}, {n: "Cát", g: true, d: "Mọi việc như ý."}, {n: "Bản", g: true, d: "Hưng vượng."}];
@@ -513,9 +501,6 @@
       if (haiHong.length) html += `<div><span style="color:var(--good); font-size:12px; display:block; margin-bottom:5px;">Khá tốt (2 Thước Đỏ):</span>${haiHong.map(n => `<span class="perfect-num" style="background:var(--good); color:#000;">${n}</span>`).join('')}</div>`;
       if(html) { cp.style.display = 'block'; pd.innerHTML = html; } else cp.style.display = 'none';
     }
-    
-    // Gọi hàm mặc định để load màu Bát trạch ban đầu
-    runExpertAnalysis();
   </script>
 </body>
 </html>
