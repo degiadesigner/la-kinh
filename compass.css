@@ -1,0 +1,55 @@
+:root { color-scheme: dark; --bg: #10130f; --card: #1a1e19; --border: #3a4035; --gold: #e7c174; }
+body { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+.header { max-width: 900px; margin: 20px 0 16px; }
+.subtitle { color: #c6cabf; letter-spacing: .09em; }
+h1 { text-transform: none; font-size: clamp(1.5rem, 5vw, 2.15rem); }
+.instrument { border: 1px solid #49503e; background: radial-gradient(ellipse at 50% 42%, #293124, #181d17 70%); border-radius: 22px; padding: 16px; margin-bottom: 16px; }
+.instrument-bar, .reading, .actions { display: flex; align-items: center; }
+.instrument-bar { justify-content: space-between; font-size: .875rem; gap: 8px; }
+#mode-label { color: #f2d894; font-size: .8125rem; }
+.reading { justify-content: center; gap: 12px; margin-top: 10px; }
+#degree-info, #basic-direction { margin: 0; }
+#degree-info { font-size: clamp(2.4rem, 10vw, 3.3rem); line-height: 1.12; }
+#basic-direction { color: #f1d393; font-size: 1.18rem; text-transform: none; }
+#direction-text { font-size: .875rem; color: #ccd0c5; letter-spacing: 0; margin: 4px 0 0; }
+#compass-wrapper { width: min(100%, 36svh, 330px); height: auto; aspect-ratio: 1; margin: 18px auto 12px; }
+#compass-face { border: 0; }
+#pointer { border: 0; width: 3px; height: 12%; top: -3px; background: #ef6d4c; filter: drop-shadow(0 1px 2px #000); }
+#pointer::before { content: ''; position: absolute; top: -3px; left: -4px; border: 5px solid transparent; border-top: 8px solid #ff8662; }
+.measure-controls { max-width: 420px; margin: auto; text-align: center; }
+#sensor-status, #target-guide { font-size: .875rem; line-height: 1.45; margin: 8px auto 12px; color: #e0e4d9; }
+#target-guide { color: #f2d894; font-weight: 600; }
+button { font: inherit; cursor: pointer; }
+.actions { gap: 8px; }
+.actions button, #change-mode { border: 1px solid #56604c; border-radius: 10px; min-height: 44px; font-size: .92rem; font-weight: 700; }
+.actions button { flex: 1; background: #262d22; color: #f0f2eb; }
+#start-sensor { background: var(--gold); border-color: var(--gold); color: #201c12; }
+button:disabled { opacity: .52; cursor: default; }
+#change-mode { background: transparent; color: #d7dccf; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+#manual-controls { display: grid; grid-template-columns: 1fr 6rem; gap: 6px; align-items: center; text-align: left; }
+#manual-controls label { font-size: .9rem; }
+#manual-range { grid-column: 1/-1; accent-color: var(--gold); padding: 0; min-height: 32px; }
+#manual-angle { padding: 8px; }
+[hidden] { display: none !important; }
+.school-selector { margin: 0 0 12px; }
+#phone-handoff { display: none; }
+@media (min-width: 800px) {
+  #phone-handoff { display: block; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+  #phone-handoff summary { cursor: pointer; font-weight: 600; }
+  #phone-handoff img { display: block; margin: 12px auto; }
+  #phone-handoff a { display: block; text-align: center; color: #f2d894; }
+}
+.school-btn { border: 0; background: transparent; color: #c8cbbf; min-height: 44px; }
+.tab-item { border: 0; border-top: 3px solid transparent; background: transparent; color: #c6c7be; padding: 14px 4px; font-size: .81rem; }
+:focus-visible { outline: 3px solid #f3d693; outline-offset: 2px; }
+.watermark-footer { padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
+@media (min-width: 800px) {
+  #tab-laban.active { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; gap: 20px; max-width: 900px; }
+  .instrument { padding: 22px; }
+  #compass-wrapper { width: min(100%, 335px); }
+  .nav-tabs { inset-inline: 0; padding-inline: max(0px, calc((100vw - 900px)/2)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

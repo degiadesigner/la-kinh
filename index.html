@@ -2,14 +2,14 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>La Bàn Pro</title>
   
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:;">
 
-  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"></script>
+  <script defer src="vendor/lunar.min.js"></script>
   
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB1TPBN1GQ"></script>
   <script>
@@ -22,7 +22,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-app.png">
   <link rel="icon" type="image/png" href="icon-app.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 
   <style>
     /* HIỆU ỨNG CUỘN TRANG MƯỢT MÀ */
@@ -32,7 +31,7 @@
     :root { --gold: #d4af37; --bg: #030303; --card: #121212; --text: #e8e8e8; --good: #2ecc71; --bad: #e74c3c; --border: #2c2c31; --hk-star: #00d2ff; }
     
     body {
-      font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, sans-serif; background-color: var(--bg); color: var(--text);
       padding: env(safe-area-inset-top) 15px 0 15px;
       display: flex; flex-direction: column; align-items: center; overflow-x: hidden; min-height: 100vh;
     }
@@ -81,7 +80,7 @@
     .color-dot { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #111; color: #fff; border: 1px solid #333; }
     
     #compass-wrapper { position: relative; width: 320px; height: 320px; margin: 25px auto; }
-    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.png?v=v019') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
+    #compass-face { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); background: url('lakinh.webp') no-repeat center; background-size: contain; position: absolute; top: 0; left: 0; will-change: transform; }
     
     #hk-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
     .star-node { position: absolute; width: 40px; height: 40px; background: rgba(0,0,0,0.8); border: 1px solid var(--hk-star); border-radius: 50%; color: var(--hk-star); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; transform: translate(-50%, -50%); }
@@ -120,6 +119,8 @@
     @keyframes fadeInAlert { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUpAlert { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   </style>
+  <meta name="theme-color" content="#121510">
+  <link rel="stylesheet" href="compass.css">
 </head>
 <body>
 
@@ -139,27 +140,11 @@
 
   <div id="tab-laban" class="tab-content active">
     
-    <div class="school-selector">
-      <div id="btn-bt" class="school-btn active" onclick="setSchool('BT')">Bát Trạch</div>
-      <div id="btn-hk" class="school-btn" onclick="setSchool('HK')">Huyền Không Vận 9</div>
-    </div>
-
-    <div id="input-bt" class="input-section">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-        <input type="number" id="birthYear" placeholder="Năm sinh">
-        <select id="gender">
-          <option value="nam">Nam</option>
-          <option value="nu">Nữ</option>
-        </select>
-      </div>
-      <button class="btn-main" onclick="runExpertAnalysis()">PHÂN TÍCH BÁT TRẠCH</button>
-    </div>
-
-    <div id="degree-info">--°</div>
-    <div id="basic-direction">Chưa kết nối</div>
-    <div id="direction-text">Chạm La Kinh để xoay</div>
-
-    <div id="compass-wrapper" onclick="activateCompass()">
+    <section class="instrument" aria-label="Đo phương hướng">
+      <div class="instrument-bar"><strong>La kinh 24 sơn</strong><span id="mode-label">Cảm biến</span></div>
+      <div class="reading"><span id="degree-info">—°</span><span id="basic-direction">Chờ đo</span></div>
+      <div id="direction-text">Hướng theo cạnh trên màn hình</div>
+    <div id="compass-wrapper" aria-hidden="true">
       <div id="pointer"></div>
       <div id="compass-face"></div>
       <div id="hk-layer">
@@ -174,7 +159,42 @@
       </div>
     </div>
     
+      <div class="measure-controls">
+        <p id="sensor-status" role="status">Đặt máy nằm ngang để đo hướng.</p>
+        <div class="actions"><button type="button" id="start-sensor">Bật la bàn</button><button type="button" id="lock-heading" disabled>Khóa hướng</button></div>
+        <p id="target-guide" hidden></p>
+        <button type="button" id="change-mode">Tra góc thủ công</button>
+        <div id="manual-controls" hidden>
+          <label for="manual-angle">Góc tra cứu (0–359°)</label>
+          <input type="number" inputmode="numeric" id="manual-angle" min="0" max="359" step="1" value="0">
+          <input type="range" aria-label="Xoay la kinh thủ công" id="manual-range" min="0" max="359" value="0">
+        </div>
+      </div>
+    </section>
+    <section class="school-panel" aria-label="Tra cứu phong thủy">
+    <details id="phone-handoff" hidden>
+      <summary>Mở trên điện thoại</summary>
+      <img src="mo-tren-dien-thoai.png" width="148" height="148" alt="Mã QR mở La Bàn Pro trên điện thoại">
+      <a href="https://degiadesigner.github.io/la-kinh/">degiadesigner.github.io/la-kinh</a>
+    </details>
+    <div class="school-selector">
+      <button type="button" id="btn-bt" class="school-btn active" onclick="setSchool('BT')">Bát Trạch</button>
+      <button type="button" id="btn-hk" class="school-btn" onclick="setSchool('HK')">Huyền Không Vận 9</button>
+    </div>
+
+    <div id="input-bt" class="input-section">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+        <input type="number" aria-label="Năm sinh gia chủ" inputmode="numeric" id="birthYear" placeholder="Năm sinh">
+        <select aria-label="Giới tính gia chủ" id="gender">
+          <option value="nam">Nam</option>
+          <option value="nu">Nữ</option>
+        </select>
+      </div>
+      <button class="btn-main" onclick="runExpertAnalysis()">PHÂN TÍCH BÁT TRẠCH</button>
+    </div>
+
     <div id="result-panel"></div>
+    </section>
   </div>
 
   <div id="tab-xemngay" class="tab-content">
@@ -208,13 +228,13 @@
 
   <footer class="watermark-footer">
     <div class="copy-main">© 2026 DEVELOPED BY MINHTT. ALL RIGHTS RESERVED.</div>
-    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Version: v019 PERFECT MASTER</div>
+    <div class="copy-sub">Contact: 0987.334.004 &nbsp;|&nbsp; Phiên bản 2.0</div>
   </footer>
 
   <nav class="nav-tabs">
-    <div class="tab-item active" onclick="switchTab('laban', this)">La Bàn</div>
-    <div class="tab-item" onclick="switchTab('xemngay', this)">Trạch Cát</div>
-    <div class="tab-item" onclick="switchTab('loban', this)">Lỗ Ban</div>
+    <button type="button" class="tab-item active" onclick="switchTab('laban', this)">La Bàn</button>
+    <button type="button" class="tab-item" onclick="switchTab('xemngay', this)">Trạch Cát</button>
+    <button type="button" class="tab-item" onclick="switchTab('loban', this)">Lỗ Ban</button>
   </nav>
 
   <script>
@@ -231,6 +251,7 @@
       document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
       el.classList.add('active');
+      compassTabChanged(id);
       window.scrollTo(0,0);
     }
 
@@ -245,52 +266,19 @@
       if(type === 'BT') {
         const yearInput = document.getElementById('birthYear').value;
         if(yearInput) runExpertAnalysis();
-      } else updateHKResults();
+      } else if (displayedHeading !== null) updateHKResults(displayedHeading);
     }
 
-    let currentHeading = 0; let targetHeading = 0; let isAnimating = false;
+
     function getBasicDirection(deg) { return ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"][Math.floor(((deg % 360 + 360) % 360 + 22.5) / 45) % 8]; }
     function getBasicDirKey(deg) { return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.floor(((deg % 360 + 360) % 360 + 22.5) / 45) % 8]; }
     function getSon(d) { return ["Tý", "Quý", "Sửu", "Cấn", "Dần", "Giáp", "Mão", "Ất", "Thìn", "Tốn", "Tỵ", "Bính", "Ngọ", "Đinh", "Mùi", "Khôn", "Thân", "Canh", "Dậu", "Tân", "Tuất", "Càn", "Hợi", "Nhâm"][Math.floor(((d + 7.5) % 360) / 15)]; }
-
-    function animateCompass() {
-      let diff = targetHeading - currentHeading;
-      diff = ((diff + 180) % 360 + 360) % 360 - 180;
-      if (Math.abs(diff) > 0.2) { currentHeading += diff * 0.12; }
-      let displayHeading = (currentHeading % 360 + 360) % 360;
-      
-      document.getElementById('compass-face').style.transform = `rotate(${-displayHeading}deg)`;
-      document.getElementById('hk-layer').style.transform = `rotate(${-displayHeading}deg)`;
-      document.querySelectorAll('.star-node').forEach(node => { node.style.transform = `translate(-50%, -50%) rotate(${displayHeading}deg)`; });
-
-      let r = Math.round(displayHeading);
-      document.getElementById('degree-info').innerText = r + "°";
-      document.getElementById('basic-direction').innerText = getBasicDirection(r);
-      document.getElementById('direction-text').innerText = getSon(r);
-
-      if(currentSchool === 'HK') updateHKResults(r);
-      requestAnimationFrame(animateCompass);
-    }
-
-    function activateCompass() {
-      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        DeviceOrientationEvent.requestPermission().then(s => { 
-            if(s==='granted') { window.addEventListener('deviceorientation', handleOrientation, true); if(!isAnimating) { isAnimating = true; animateCompass(); } }
-        });
-      } else {
-        if ('ondeviceorientationabsolute' in window) { window.addEventListener('deviceorientationabsolute', handleAbsolute, true); } 
-        else { window.addEventListener('deviceorientation', handleOrientation, true); }
-        if(!isAnimating) { isAnimating = true; animateCompass(); }
-      }
-    }
-    function handleAbsolute(e) { if (e.alpha !== null) targetHeading = 360 - e.alpha; }
-    function handleOrientation(e) { if (e.webkitCompassHeading !== undefined && e.webkitCompassHeading !== null) { targetHeading = e.webkitCompassHeading; } else if (e.alpha !== null) { targetHeading = 360 - e.alpha; } }
 
     const vanTinh9 = { "N": 1, "SW": 2, "E": 3, "SE": 4, "NW": 6, "W": 7, "NE": 8, "S": 9 };
     const annualStars2026 = { "N": 8, "SW": 9, "E": 1, "SE": 2, "NW": 4, "W": 5, "NE": 6, "S": 7 };
 
     function updateHKResults(deg) {
-      if (!deg) deg = Math.round(currentHeading);
+
       const dir = getBasicDirKey(deg);
       const star = vanTinh9[dir];
       const aStar = annualStars2026[dir];
@@ -584,7 +572,16 @@
     function getCung(mm, size, data) { let idx = Math.floor(((mm/10) % (size * data.length)) / size); return data[idx >= data.length ? data.length-1 : idx]; }
 
     function calculateLoBan() {
-      let val = document.getElementById('lobanInput').value; if (!val) return; let mm = parseFloat(val);
+      const mm = document.getElementById('lobanInput').valueAsNumber;
+      if (!Number.isFinite(mm) || mm <= 0) {
+        document.querySelectorAll('#loban-results .info-card').forEach(card => {
+          card.className = 'info-card';
+          card.querySelector('.cung-main').textContent = '—';
+          card.querySelector('.cung-sub').textContent = 'Nhập kích thước lớn hơn 0 mm';
+        });
+        document.getElementById('consult-panel').style.display = 'none';
+        return;
+      }
       const updateUI = (id, size, data) => {
         let res = getCung(mm, size, data); let el = document.getElementById(id);
         el.className = "info-card " + (res.g ? "is-good" : "is-bad");
@@ -603,5 +600,6 @@
       if(html) { cp.style.display = 'block'; pd.innerHTML = html; } else cp.style.display = 'none';
     }
   </script>
+  <script src="compass.js"></script>
 </body>
 </html>
